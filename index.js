@@ -12,14 +12,17 @@ window.DEFAULT_CURRENCY = 'usd';
 
 window.onload = () => {
   let l = localStorage.getItem('DEFAULT_CURRENCY');
-  window.DEFAULT_CURRENCY = l || window.DEFAULT_CURRENCY;
+  window.DEFAULT_CURRENCY = (l || window.DEFAULT_CURRENCY).toLowerCase();
 
   axios
     .get(
-      `https://cdn.jsdelivr.net/gh/fawazahmed0/currency-api@1/latest/currencies/${window.DEFAULT_CURRENCY}.json`,
+      `https://latest.currency-api.pages.dev/v1/currencies/${window.DEFAULT_CURRENCY}.json`,
     )
     .then((response) => {
       renderCurrency(response);
+    })
+    .catch((error) => {
+      console.error('Currency API load error:', error);
     });
   let select = document.getElementById('mySelect');
   for (let i = 0; i < select.options.length; i++) {
@@ -42,6 +45,11 @@ function sortProperties(obj) {
 
 const renderCurrency = (response) => {
   const { data } = response;
+  
+  console.log('API Response:', response);
+  console.log('Data object:', data);
+  console.log('DEFAULT_CURRENCY:', window.DEFAULT_CURRENCY);
+  console.log('Currency data:', data[window.DEFAULT_CURRENCY]);
 
   document.getElementById('date').innerHTML = data.date;
 
@@ -51,10 +59,7 @@ const renderCurrency = (response) => {
   let arrLength = 0;
 
   Object.keys(data[window.DEFAULT_CURRENCY]).map((currencyCode) => {
-    if (
-      Object.values(CURRENCY_CODE).includes(currencyCode) &&
-      currencyCode !== window.DEFAULT_CURRENCY
-    ) {
+    if (currencyCode !== window.DEFAULT_CURRENCY) {
       if (
         Math.abs(Number(data[window.DEFAULT_CURRENCY][currencyCode]) - 1) <= 0.5
       ) {
@@ -130,10 +135,13 @@ function changeCurrency() {
 
   axios
     .get(
-      `https://cdn.jsdelivr.net/gh/fawazahmed0/currency-api@1/latest/currencies/${window.DEFAULT_CURRENCY}.json`,
+      `https://latest.currency-api.pages.dev/v1/currencies/${window.DEFAULT_CURRENCY}.json`,
     )
     .then((response) => {
       renderCurrency(response);
+    })
+    .catch((error) => {
+      console.error('Currency API change error:', error);
     });
 
   document.getElementById('demo').innerHTML = 'You selected: ' + c;

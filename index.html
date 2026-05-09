@@ -16,6 +16,7 @@
 
     <link rel="stylesheet" href="./index.css" />
   </head>
+  <body>
   <div class="container">
     <div id="myCarousel" class="carousel slide" data-ride="carousel">
       <h1>CHECK THE EXCHANGE RATE</h1>
@@ -54,11 +55,10 @@
     </div>
   </div>
 
-  <body>
     <div class="container">
         <div class="d-flex">
           <label for="demo_overview_icons_badges">Select currency</label>
-          <select id="mySelect" class="form-contdol" onchange="changeCurrency()" >
+          <select id="mySelect" class="form-control" onchange="changeCurrency()" >
             <option value="usd">US Dollar</option>
             <option value="eur">Euro</option>
             <option value="aud">AU Dollar</option>
