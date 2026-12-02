@@ -3,10 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no " />
-    <!-- <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no"> -->
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+    
     <title>Current Currency</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    
     <link
       rel="stylesheet"
       href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css"
@@ -17,6 +17,7 @@
     <link rel="stylesheet" href="./index.css" />
   </head>
   <body>
+  
   <div class="container">
     <div id="myCarousel" class="carousel slide" data-ride="carousel">
       <h1>CHECK THE EXCHANGE RATE</h1>
@@ -71,7 +72,8 @@
         </div>
 
         <h3 id="date"></h3>
-        <div style="display: inline-flex">
+        
+        <div style="display: inline-flex; flex-wrap: wrap; justify-content: center;">
           <div id="group1" style="min-width: 300px" class="p-2 bg-info">
             <h5>Group 1</h5>
             <div id="group1-data"></div>
@@ -85,8 +87,17 @@
             <div id="group3-data"></div>
           </div>
         </div>
+
+        <!-- ТУК Е БУТОНЪТ LOAD MORE -->
+        <div style="text-align: center; margin-top: 20px; margin-bottom: 40px;">
+            <button id="loadMoreBtn" class="btn btn-primary btn-lg" onclick="loadMore()" style="display: none;">
+                Load More (10)
+            </button>
+        </div>
+
       </div>
     </div>
+    
     <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
     <script src="./index.js"></script>
   </body>
