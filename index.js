@@ -1,3 +1,4 @@
+
 const CURRENCY_CODE = {
   USD: 'usd',
   EUR: 'eur',
@@ -13,10 +14,12 @@ window.currentData = null;
 window.itemsToShow = 10;
 const STEP = 10;       
 
+
 window.onload = () => {
   let l = localStorage.getItem('DEFAULT_CURRENCY');
   window.DEFAULT_CURRENCY = (l || window.DEFAULT_CURRENCY).toLowerCase();
 
+  
   fetchCurrencyData();
 
   let select = document.getElementById('mySelect');
@@ -27,18 +30,20 @@ window.onload = () => {
   }
 };
 
+
 function fetchCurrencyData() {
   axios
     .get(`https://latest.currency-api.pages.dev/v1/currencies/${window.DEFAULT_CURRENCY}.json`)
     .then((response) => {
       window.currentData = response;
       window.itemsToShow = 10; 
-      renderCurrency(response);
+      renderCurrency(response); 
     })
     .catch((error) => {
       console.error('Currency API load error:', error);
     });
 }
+
 
 function sortProperties(obj) {
   var sortable = [];
@@ -51,18 +56,19 @@ function sortProperties(obj) {
   return sortable;
 }
 
+
 function loadMore() {
   if (!window.currentData) return;
-    window.itemsToShow += STEP;
-    renderCurrency(window.currentData);
+  window.itemsToShow += STEP;
+  renderCurrency(window.currentData);
 }
+
 
 const renderCurrency = (response) => {
   const { data } = response;
 
   
   const dateEl = document.getElementById('date');
-  
   dateEl.innerHTML = `<h3 style="font-size: 32px; font-weight: bold; color: #333; margin: 0;">${data.date}</h3>`;
 
   let group1 = {};
@@ -70,6 +76,7 @@ const renderCurrency = (response) => {
   let group3 = {};
   let arrLength = 0;
 
+  
   Object.keys(data[window.DEFAULT_CURRENCY]).map((currencyCode) => {
     if (currencyCode !== window.DEFAULT_CURRENCY) {
       if (Math.abs(Number(data[window.DEFAULT_CURRENCY][currencyCode]) - 1) <= 0.5) {
@@ -90,6 +97,7 @@ const renderCurrency = (response) => {
   let sorted2 = sortProperties(group2);
   let sorted3 = sortProperties(group3);
 
+  
   const btn = document.getElementById('loadMoreBtn');
   const totalItems = sorted1.length + sorted2.length + sorted3.length;
 
@@ -99,10 +107,12 @@ const renderCurrency = (response) => {
     btn.style.display = 'none';
   }
 
+  
   sorted1 = sorted1.slice(0, window.itemsToShow);
   sorted2 = sorted2.slice(0, window.itemsToShow);
   sorted3 = sorted3.slice(0, window.itemsToShow);
 
+  
   let groupOne = '';
   sorted1.map((el) => {
     groupOne += `<div><p style="margin: 5px 0;">${window.DEFAULT_CURRENCY.toUpperCase()}-${el[0].toUpperCase()} ${el[1].toFixed(2)}</p></div>`;
@@ -128,7 +138,6 @@ const renderCurrency = (response) => {
   
   const selectedCurrencyName = document.getElementById('mySelect').options[document.getElementById('mySelect').selectedIndex].text;
   
-  
   document.getElementById('demo').innerHTML = `
     <div style="
         font-size: 18px; 
@@ -145,17 +154,20 @@ const renderCurrency = (response) => {
   `;
 };
 
+
 function changeCurrency() {
   let c = document.getElementById('mySelect').value;
   window.DEFAULT_CURRENCY = c;
   localStorage.setItem('DEFAULT_CURRENCY', c);
   localStorage.setItem('TIME_EXPIRY_CURRENCY', Date.now());
 
+  
   document.getElementById('group1-data').innerHTML = '';
   document.getElementById('group2-data').innerHTML = '';
   document.getElementById('group3-data').innerHTML = '';
   document.getElementById('loadMoreBtn').style.display = 'none';
   document.getElementById('demo').innerHTML = ''; 
 
+  
   fetchCurrencyData();
 }

@@ -7,10 +7,7 @@
     
     <title>Current Currency</title>
     
-    <link
-      rel="stylesheet"
-      href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css"
-    />
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css" />
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
     <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
 
@@ -18,9 +15,10 @@
   </head>
   <body>
   
+  
   <div class="container">
-    <div id="myCarousel" class="carousel slide" data-ride="carousel">
-      <h1>CHECK THE EXCHANGE RATE</h1>
+    <div id="myCarousel" class="carousel slide" data-ride="carousel" style="margin-bottom: 30px;">
+      <h1 class="text-center" style="color: #528add; font-weight: bold;">CHECK THE EXCHANGE RATE</h1>
       <ol class="carousel-indicators">
         <li data-target="#myCarousel" data-slide-to="0" class="active"></li>
         <li data-target="#myCarousel" data-slide-to="1"></li>
@@ -29,17 +27,11 @@
 
       <div class="carousel-inner">
         <div class="item active">
-          <img
-            src="currency-banner.jpg"
-            alt="Banner"
-            style="width: 100%"
-          />
+          <img src="currency-banner.jpg" alt="Banner" style="width: 100%" />
         </div>
-
         <div class="item">
           <img src="currency-banner2.jpg" alt="Banner" style="width: 100%" />
         </div>
-
         <div class="item">
           <img src="currency-banner3.jpg" alt="Banner" style="width: 100%" />
         </div>
@@ -56,49 +48,55 @@
     </div>
   </div>
 
-    <div class="container">
-        <div class="d-flex">
-          <label for="demo_overview_icons_badges">Select currency</label>
-          <select id="mySelect" class="form-control" onchange="changeCurrency()" >
-            <option value="usd">US Dollar</option>
-            <option value="eur">Euro</option>
-            <option value="aud">AU Dollar</option>
-            <option value="cad">CA Dollar</option>
-            <option value="chf">CH Franc</option>
-            <option value="nzd">NZ Dollar</option>
-            <option value="bgn">BG Lev</option>
-          </select>
-          <p id="demo"></p>
-        </div>
+  
+  <div class="container text-center">
+    
+    <!-- Select Currency -->
+    <div style="margin-bottom: 30px;">
+      <label for="mySelect" style="font-size: 20px; color: #528add; margin-bottom: 10px;">Select currency</label>
+      <select id="mySelect" class="form-control" onchange="changeCurrency()" style="max-width: 600px; margin: 0 auto;">
+        <option value="usd">US Dollar</option>
+        <option value="eur">Euro</option>
+        <option value="aud">AU Dollar</option>
+        <option value="cad">CA Dollar</option>
+        <option value="chf">CH Franc</option>
+        <option value="nzd">NZ Dollar</option>
+        <option value="bgn">BG Lev</option>
+      </select>
+    </div>
 
-        <h3 id="date"></h3>
-        
-        <div style="display: inline-flex; flex-wrap: wrap; justify-content: center;">
-          <div id="group1" style="min-width: 300px" class="p-2 bg-info">
-            <h5>Group 1</h5>
-            <div id="group1-data"></div>
-          </div>
-          <div id="group2" style="min-width: 300px" class="p-2 bg-warning">
-            <h5>Group 2</h5>
-            <div id="group2-data"></div>
-          </div>
-          <div id="group3" style="min-width: 300px" class="p-2 bg-primary">
-            <h5>Group 3</h5>
-            <div id="group3-data"></div>
-          </div>
-        </div>
+    
+    <div id="demo" style="margin-bottom: 30px;"></div>
 
-        <!-- ТУК Е БУТОНЪТ LOAD MORE -->
-        <div style="text-align: center; margin-top: 20px; margin-bottom: 40px;">
-            <button id="loadMoreBtn" class="btn btn-primary btn-lg" onclick="loadMore()" style="display: none;">
-                Load More (10)
-            </button>
-        </div>
+    
+    <div id="date" style="margin-bottom: 30px;"></div>
 
+    
+    <div style="display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 15px;">
+      <div id="group1" style="min-width: 300px; padding: 15px; background-color: #d9edf7; border-radius: 5px;">
+        <h3 style="margin-top: 0; color: #31708f;">Group 1</h3>
+        <div id="group1-data"></div>
+      </div>
+      <div id="group2" style="min-width: 300px; padding: 15px; background-color: #fcf8e3; border-radius: 5px;">
+        <h3 style="margin-top: 0; color: #8a6d3b;">Group 2</h3>
+        <div id="group2-data"></div>
+      </div>
+      <div id="group3" style="min-width: 300px; padding: 15px; background-color: #d9edf7; border-radius: 5px;">
+        <h3 style="margin-top: 0; color: #31708f;">Group 3</h3>
+        <div id="group3-data"></div>
       </div>
     </div>
+
     
-    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
-    <script src="./index.js"></script>
+    <div style="margin-top: 30px; margin-bottom: 50px;">
+      <button id="loadMoreBtn" class="btn btn-primary btn-lg" onclick="loadMore()" style="display: none;">
+        Load More (10)
+      </button>
+    </div>
+
+  </div>
+  
+  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+  <script src="./index.js"></script>
   </body>
 </html>
